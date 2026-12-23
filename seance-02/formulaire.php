@@ -1,3 +1,10 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$equipementSelectionne = $_GET['equipement'] ?? null;
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 <head>
@@ -48,10 +55,14 @@
             <div class="mb-3">
                 <label for="equipement" class="form-label">Équipement</label>
                <select class="form-select" aria-label="Equipement" id="equipement" name="equipement">
-                    <option value="VP-001">Vidéoprojecteur</option>
-                    <option value="VP-002">Ordinateur portable</option>
-                    <option value="VP-003">Tablette</option>
-                    <option value="VP-004">Cable HDMI</option>
+                <?php foreach ($equipements as $eq): ?>
+                    <?php if ($eq['etat'] !== 'Disponible') continue; ?>
+                    <?php if($equipementSelectionne == $eq['id']): ?>
+                        <option value="<?= $eq['id'] ?>" selected><?= e($eq['designation']) ?></option>
+                    <?php else: ?>
+                        <option value="<?= $eq['id'] ?>"><?= e($eq['designation']) ?></option>
+                    <?php endif; ?>
+                <?php endforeach; ?>
                 </select>
             </div>    
             <div class="row">
