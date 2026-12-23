@@ -1,3 +1,14 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$couleur = [
+    'Disponible' => 'success',
+    'Prêté'      => 'warning',
+    'En panne'   => 'danger'
+];
+?>
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="light">
 <head>
@@ -44,22 +55,17 @@
                     </tr>
                 </thead>
                 <tbody>
+                <?php if (empty($equipements)): ?>
+                    <tr><td colspan="4" class="text-center">Aucun équipement trouvé</td></tr>
+                <?php endif; ?>
+                <?php foreach ($equipements as $eq): ?>
                     <tr>
-                        <td>VP-001</td><td>Vidéo projecteur</td><td><span class="badge rounded-pill text-bg-success">Disponible</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
+                    <td><?= e($eq['reference']) ?></td>
+                    <td><?= e($eq['designation']) ?></td>
+                    <td><span class="badge rounded-pill text-bg-<?= $couleur[$eq['etat']] ?>"><?= e($eq['etat']) ?></span></td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
                     </tr>
-                    <tr>
-                        <td>VP-002</td><td>Ordinateur portable</td><td><span class="badge rounded-pill text-bg-warning">Prêté</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
-                    </tr>
-                    <tr>
-                        <td>VP-003</td><td>Tablette</td><td><span class="badge rounded-pill text-bg-danger">En panne</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
-                    </tr>
-                    <tr>
-                        <td>VP-004</td><td>Cable HDMI</td><td><span class="badge rounded-pill text-bg-success">Disponible</span></td>
-                        <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
-                    </tr>
+                <?php endforeach; ?>
                 </tbody>
             </table>
             </div>    
