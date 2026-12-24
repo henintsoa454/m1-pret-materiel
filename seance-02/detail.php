@@ -18,13 +18,13 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Accueil</a>
+                            <a class="nav-link" href="index.php">Accueil</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="liste.html">Équipements</a>
+                            <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="formulaire.html">Nouveau prêt</a>
+                            <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
                         </li>
                     </ul>
                     <button id="switch-theme" class="btn btn-outline-secondary">Thème sombre</button>
@@ -35,7 +35,7 @@
     
     <main>
         <div class="container my-4">
-            <a class="btn btn-outline-primary" href="liste.html">Retour à la liste</a>
+            <a class="btn btn-outline-primary" href="liste.php">Retour à la liste</a>
 
             <div class="card my-4">
                 <div class="card-body">
