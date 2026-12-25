@@ -47,7 +47,7 @@ if (!empty($erreurs)) {
 }
 
 if (insertPret($pdo, $emprunteur, $email, (int)$equipement, $date_sortie, $date_retour, $remarques)) {
-    header('Location: liste.php');
+    header('Location: detail.php?id=' . $equipement);
     exit();
 }
 
