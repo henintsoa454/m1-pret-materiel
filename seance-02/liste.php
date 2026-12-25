@@ -11,7 +11,7 @@ $couleur = [
     'Prêté'      => 'warning',
     'En panne'   => 'danger'
 ];
-require __DIR__ . '/inc/header.php';
+include __DIR__ . '/inc/header.php';
 ?>
 <main>
     <div class="container-fluid my-4">
@@ -41,6 +41,6 @@ require __DIR__ . '/inc/header.php';
     
     </div>
 </main>
-<?php require __DIR__ . '/inc/footer.php'; ?>
+<?php include __DIR__ . '/inc/footer.php'; ?>
 </body>
 </html>

@@ -14,7 +14,7 @@ if (!isset($equipements)) {
 }
 
 $equipementSelectionne = $old['equipement'] ?? ($_GET['equipement'] ?? null);
-require __DIR__ . '/inc/header.php';
+include __DIR__ . '/inc/header.php';
 ?>
 
     <main>
@@ -68,6 +68,6 @@ require __DIR__ . '/inc/header.php';
             </form>
         </div>
 </main>
-<?php require __DIR__ . '/inc/footer.php'; ?>
+<?php include __DIR__ . '/inc/footer.php'; ?>
 </body>
 </html>

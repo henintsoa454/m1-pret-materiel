@@ -4,6 +4,7 @@
 
     $titrePage = "Détails de l'équipement";
     $pageActive = 'liste';
+    $erreur404 = false;
 
     if (!isset($pdo)) {
         require __DIR__ . '/inc/db.php';
@@ -11,17 +12,22 @@
     }
 
     $idEquipement = $_GET['id'] ?? null;
-    if (!$idEquipement) {
-        header('Location: liste.php');
-        exit;
-    }else{
+    if (!is_string($idEquipement) || !ctype_digit($idEquipement) || (int) $idEquipement < 1) {
+        http_response_code(404);
+        $erreur404 = true;
+    } else {
         $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = :equipement');
-        $stmt->execute(['equipement' => $idEquipement]);
+        $stmt->execute(['equipement' => (int) $idEquipement]);
         $equipement = $stmt->fetch();
 
-        $stmt = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = :equipement ORDER BY date_sortie DESC');
-        $stmt->execute(['equipement' => $idEquipement]);
-        $prets = $stmt->fetchAll();
+        if ($equipement === false) {
+            http_response_code(404);
+            $erreur404 = true;
+        } else {
+            $stmt = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = :equipement ORDER BY date_sortie DESC');
+            $stmt->execute(['equipement' => (int) $idEquipement]);
+            $prets = $stmt->fetchAll();
+        }
     }
 
     $couleur = [
@@ -30,10 +36,16 @@
         'En panne'   => 'danger'
     ];
 
-require __DIR__ . '/inc/header.php';
+include __DIR__ . '/inc/header.php';
 ?>
 <main>
     <div class="container my-4">
+        <?php if ($erreur404): ?>
+            <div class="alert alert-danger" role="alert">
+                <h1 class="h4">Équipement introuvable</h1>
+                <p class="mb-0">L’identifiant fourni est invalide ou ne correspond à aucun équipement.</p>
+            </div>
+        <?php else: ?>
         <a class="btn btn-outline-primary" href="liste.php">Retour à la liste</a>
 
         <div class="card my-4">
@@ -61,8 +73,9 @@ require __DIR__ . '/inc/header.php';
                 <?php endforeach; ?>
             <?php endif; ?>
         </ul>
+        <?php endif; ?>
     </div>
 </main>
-<?php require __DIR__ . '/inc/footer.php'; ?>
+<?php include __DIR__ . '/inc/footer.php'; ?>
 </body>
 </html>
