@@ -4,8 +4,22 @@ require __DIR__ . '/inc/db.php';
 $titrePage = "Liste des équipements";
 $pageActive = 'liste';
 
-$pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+$recherche = $_GET['designation'] ?? null;
+
+$equipements = [];
+
+if (!isset($pdo)) {
+    $pdo = connecter();
+}
+
+if ($recherche) {
+    $stmt = $pdo->prepare("SELECT * FROM equipements WHERE designation LIKE :designation ORDER BY reference");
+    $stmt->execute(['designation' => '%' . $recherche . '%']);
+    $equipements = $stmt->fetchAll();
+} else {
+    $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+}
+
 $couleur = [
     'Disponible' => 'success',
     'Prêté'      => 'warning',
@@ -15,6 +29,10 @@ include __DIR__ . '/inc/header.php';
 ?>
 <main>
     <div class="container-fluid my-4">
+        <form class="d-flex m-2" role="search" action="liste.php" method="get">
+            <input class="form-control me-2" type="search" placeholder="Équipement" aria-label="Search" name="designation"/>
+            <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
         <h1 class="mb-4">Équipements</h1>
         <div class="table-responsive">
             <table class="table table-striped table-hover">
