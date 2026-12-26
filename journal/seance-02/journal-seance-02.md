@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU001923 |
 | **Nom et prénom** | ANDRIAFENOMANANA Henintsoa |
 | **Date** | 22/12/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 3h15 |
 | **Dépôt public** | https://github.com/henintsoa454/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | 22 Décembre 2026  |
+| **Dernier commit** | 25 Décembre 2026  |
 | **Système et version de PHP** | Windows, 8.6.1 |
 
 ---
