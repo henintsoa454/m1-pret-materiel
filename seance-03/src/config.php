@@ -1,4 +1,4 @@
 <?php
-define('RACINE', __DIR__ . '/../public');
-define('DB_FILE', __DIR__ . '/../data/db.sqlite');
+define('RACINE', dirname(__DIR__));
+define('DB_FILE', RACINE . '/data/pret.sqlite');
 define('NOM_APPLICATION', 'Prêt de matériel');

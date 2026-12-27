@@ -2,8 +2,8 @@
 return [
     ['GET',  '#^/$#',                       'action_accueil'],
     ['GET',  '#^/equipements$#',            'action_liste'],
-    ['GET',  '#^/equipements/(id)$#',      'action_detail'],
+    ['GET',  '#^/equipements/(\d+)$#',      'action_detail'],
     ['GET',  '#^/prets/nouveau$#',          'action_formulaire'],
     ['POST', '#^/prets/nouveau$#',          'action_enregistrer'],
-    ['POST', '#^/prets/(id)/retour$#',     'action_retour'],
+    ['POST', '#^/prets/(\d+)/retour$#',     'action_retour'],
 ];

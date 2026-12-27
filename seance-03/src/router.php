@@ -14,7 +14,7 @@ function repartir(string $methode, string $chemin, array $routes): void
         }
 
         array_shift($trouve);
-        $action(...array_map('htmlspecialchars', $trouve));
+        $action(...array_map('intval', $trouve));
         return;
     }
 
