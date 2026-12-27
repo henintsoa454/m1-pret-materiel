@@ -38,6 +38,11 @@ $navigation = [
     </nav>
 </header>
 <main>
+    <?php if ($confirmation !== null): ?>
+        <div class="container mt-4">
+            <div class="alert alert-success mb-0" role="status"><?= e($confirmation) ?></div>
+        </div>
+    <?php endif; ?>
     <?= $contenu ?>
 </main>
 <footer class="border-top py-3">

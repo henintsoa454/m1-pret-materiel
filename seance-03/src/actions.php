@@ -60,6 +60,7 @@ function action_enregistrer(): void
 
     if ($erreurs === []) {
         if (insertPret($pdo, $saisie['emprunteur'], $saisie['email'], $equipement, $saisie['date_sortie'], $saisie['date_retour'], $saisie['remarques'])) {
+            deposer_message('Prêt enregistré');
             rediriger('/equipements/' . $equipement);
         }
         $erreurs[] = "Erreur lors de l'enregistrement du prêt";
@@ -83,5 +84,6 @@ function action_retour(int $id): void
         erreur(409, 'Ce prêt a déjà été rendu.');
     }
 
+    deposer_message('Retour enregistré');
     rediriger('/equipements/' . $pret['equipement_id']);
 }

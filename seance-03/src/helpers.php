@@ -146,6 +146,18 @@ function chemin_courant(): string
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
 
+function deposer_message(string $texte): void
+{
+    $_SESSION['message'] = $texte;
+}
+
+function retirer_message(): ?string
+{
+    $texte = $_SESSION['message'] ?? null;
+    unset($_SESSION['message']);
+    return $texte;
+}
+
 function vue(string $gabarit, array $donnees = [], string $titre = NOM_APPLICATION): void
 {
     extract($donnees, EXTR_SKIP);
@@ -153,6 +165,7 @@ function vue(string $gabarit, array $donnees = [], string $titre = NOM_APPLICATI
     ob_start();
     require RACINE . '/templates/' . $gabarit . '.php';
     $contenu = ob_get_clean();
+    $confirmation = retirer_message();
 
     require RACINE . '/templates/layout.php';
 }
