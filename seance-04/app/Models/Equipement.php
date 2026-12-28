@@ -15,7 +15,7 @@ class Equipement
     public static function tous(string $recherche = ''): array
     {   
         $stmt = null;
-        if ($recherche) {
+        if ($recherche !== '') {
             $stmt = Database::connecter()->prepare("SELECT * FROM equipements WHERE designation LIKE :designation ORDER BY reference");
             $stmt->execute(['designation' => '%' . $recherche . '%']);
         } else {
@@ -26,7 +26,7 @@ class Equipement
 
     public static function disponibles(): array
     {
-        $stmt = Database::connecter()->query('SELECT * FROM equipements WHERE etat = "Disponible"');
+        $stmt = Database::connecter()->query("SELECT * FROM equipements WHERE etat = 'Disponible' ORDER BY reference");
         return $stmt->fetchAll();
     }
 
