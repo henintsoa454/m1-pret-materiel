@@ -1,12 +1,9 @@
 <?php
-require __DIR__ . '/../src/config.php';
-require __DIR__ . '/../src/db.php';
-require __DIR__ . '/../src/helpers.php';
-require __DIR__ . '/../src/actions.php';
-require __DIR__ . '/../src/router.php';
+require __DIR__ . '/../config/config.php';
+require RACINE . '/app/autoload.php';
 
-session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
+use App\Core\Request;
+use App\Core\Router;
 
-$routes = require __DIR__ . '/../src/routes.php';
-
-repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);
+$routeur = new Router(require RACINE . '/config/routes.php');
+$routeur->repartir(new Request());
