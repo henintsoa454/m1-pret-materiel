@@ -138,7 +138,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> Fonctions englober dans un seul fichier et actions non réutilisables sans recopier la requête.
+> Fonctions englober dans un seul fichier et actions non réutilisables.
 
 ---
 
@@ -149,9 +149,9 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
 - **Part du travail assistée par l'IA** (estimation en %) : 3%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1. 
-  2.
-  3.
+  1. Projet pas très bien organiser
+  2. Fonctions englober dans un seul fichier
+  3. Actions non réutilisables
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
