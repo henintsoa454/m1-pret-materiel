@@ -1,31 +1,33 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class EquipementController extends Controller
+use Flight;
+
+class EquipementController
 {
     public function liste(): void
     {
-        $recherche = $this->requete->get('designation');
+        $recherche = trim((string) (Flight::request()->query->designation ?? ''));
 
-        $this->vue('liste', [
+        vue('liste', [
             'equipements' => Equipement::tous($recherche),
             'recherche'   => $recherche,
         ], 'Liste des équipements');
     }
 
-    public function detail(int $id): void
+    public function detail(string $id): void
     {
+        $id = (int)$id;
         $equipement = Equipement::trouver($id);
 
         if (!$equipement) {
-            $this->erreur(404, "Cet équipement n'existe pas.");
+            erreur(404, "Cet équipement n'existe pas.");
         }
 
-        $this->vue('detail', [
+        vue('detail', [
             'equipement' => $equipement,
             'prets'      => Pret::deEquipement($id),
         ], "Détails de l'équipement");

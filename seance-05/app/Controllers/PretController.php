@@ -1,18 +1,19 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class PretController extends Controller
+use Flight;
+
+class PretController
 {
     private const CHAMPS = ['emprunteur', 'email', 'equipement', 'date_sortie', 'date_retour', 'remarques'];
 
     public function formulaire(): void
     {
         $saisie = array_fill_keys(self::CHAMPS, '');
-        $saisie['equipement'] = $this->requete->get('equipement');
+        $saisie['equipement'] = trim((string) (Flight::request()->query->equipement ?? ''));
 
         $this->afficherFormulaire($saisie);
     }
@@ -21,7 +22,7 @@ class PretController extends Controller
     {
         $saisie = [];
         foreach (self::CHAMPS as $champ) {
-            $saisie[$champ] = $this->requete->post($champ);
+            $saisie[$champ] = trim((string) (Flight::request()->data->$champ ?? ''));
         }
 
         $erreurs = Pret::valider($saisie);
@@ -29,7 +30,8 @@ class PretController extends Controller
         if ($erreurs === []) {
             if (Pret::enregistrer($saisie)) {
                 deposer_message('Prêt enregistré');
-                $this->rediriger('/equipements/' . (int) $saisie['equipement']);
+                Flight::redirect('/equipements/' . (int) $saisie['equipement']);
+                return;
             }
             $erreurs[] = "Erreur lors de l'enregistrement du prêt";
         }
@@ -37,26 +39,27 @@ class PretController extends Controller
         $this->afficherFormulaire($saisie, $erreurs);
     }
 
-    public function retour(int $id): void
+    public function retour(string $id): void
     {
+        $id = (int)$id;
         $pret = Pret::trouver($id);
 
         if (!$pret) {
-            $this->erreur(404, "Ce prêt n'existe pas.");
+            erreur(404, "Ce prêt n'existe pas.");
         }
         if (!Pret::rendre($id)) {
-            $this->erreur(409, 'Ce prêt a déjà été rendu.');
+            erreur(409, 'Ce prêt a déjà été rendu.');
         }
 
         deposer_message('Retour enregistré');
-        $this->rediriger('/equipements/' . $pret['equipement_id']);
+        Flight::redirect('/equipements/' . (int) $pret['equipement_id']);
     }
 
     public function enRetard(): void
     {
         $prets = Pret::enRetard();
 
-        $this->vue('retard', [
+        vue('retard', [
             'prets' => $prets,
         ], 'Prêts en retard');
     }
@@ -65,7 +68,7 @@ class PretController extends Controller
 
     private function afficherFormulaire(array $saisie, array $erreurs = []): void
     {
-        $this->vue('formulaire', [
+        vue('formulaire', [
             'equipements' => Equipement::disponibles(),
             'saisie'      => $saisie,
             'erreurs'     => $erreurs,

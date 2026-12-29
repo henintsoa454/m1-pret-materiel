@@ -1,4 +1,18 @@
 <?php
+function vue(string $gabarit, array $donnees = [], string $titre = NOM_APPLICATION): void
+{
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', ['titre' => $titre, 'confirmation' => retirer_message()]);
+}
+
+function erreur(int $code, string $message): never
+{
+    Flight::response()->status($code);
+    vue('erreur', ['code' => $code, 'message' => $message], "Erreur $code");
+    Flight::stop($code);
+    exit;
+}
+
 function e(?string $texte): string
 {
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
