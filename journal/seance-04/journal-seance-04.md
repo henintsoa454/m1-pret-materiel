@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU001923 |
 | **Nom et prénom** | ANDRIAFENOMANANA Henintsoa |
 | **Date** | 28/12/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 4h00 |
 | **Dépôt public** | https://github.com/henintsoa454/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
 | **Dernier commit** | 28 Décembre 2026 |
@@ -90,13 +90,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+Aucun
 
 
 ---
