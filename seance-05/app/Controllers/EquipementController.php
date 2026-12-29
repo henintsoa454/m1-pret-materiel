@@ -18,6 +18,13 @@ class EquipementController
         ], 'Liste des équipements');
     }
 
+    public function listeAPI(): void
+    {
+        $recherche = trim((string) (Flight::request()->query->designation ?? ''));
+
+        Flight::json(Equipement::tous($recherche));
+    }
+
     public function detail(string $id): void
     {
         $id = (int)$id;
@@ -31,5 +38,17 @@ class EquipementController
             'equipement' => $equipement,
             'prets'      => Pret::deEquipement($id),
         ], "Détails de l'équipement");
+    }
+
+    public function detailAPI(string $id): void
+    {
+        $id = (int)$id;
+        $equipement = Equipement::trouver($id);
+
+        if (!$equipement) {
+            erreur(404, "Cet équipement n'existe pas.");
+        }
+
+        Flight::json($equipement);
     }
 }
