@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/../config/config.php';
-require RACINE . '/app/autoload.php';
+require __DIR__ . '/../vendor/autoload.php';
 require RACINE . '/app/helpers.php';
 
 session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
