@@ -6,6 +6,7 @@ use Throwable;
 
 class Pret
 {
+    private static int $max_duree_pret = 14;
     public static function trouver(int $id): array|false
     {
         $stmt = Database::connecter()->prepare('SELECT * FROM prets WHERE id = :id');
@@ -23,7 +24,6 @@ class Pret
     public static function valider(array $valeurs): array
     {
         $erreurs = [];
-
         if ($valeurs['emprunteur'] === '') {
             $erreurs[] = "Le nom de l'emprunteur est requis";
         }
@@ -37,10 +37,13 @@ class Pret
         }
         if ($valeurs['date_sortie'] === '' || $valeurs['date_retour'] === '') {
             $erreurs[] = 'Les dates de sortie et de retour sont requises';
+
         } elseif ($valeurs['date_sortie'] >= $valeurs['date_retour']) {
             $erreurs[] = 'La date de sortie doit être antérieure à la date de retour';
         } elseif (!self::datesDisponibles($valeurs['date_sortie'], $valeurs['date_retour'])) {
             $erreurs[] = 'Les dates de prêt ne sont pas disponibles';
+        } elseif ($valeurs['date_retour'] > date('Y-m-d', strtotime($valeurs['date_sortie'] . ' +' . self::$max_duree_pret . ' days'))) {
+            $erreurs[] = "La durée maximale de prêt est de " . self::$max_duree_pret . " jours";
         }
 
         return $erreurs;
