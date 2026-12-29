@@ -59,7 +59,7 @@ class PretController
     {
         $prets = Pret::enRetard();
 
-        vue('retard', [
+        afficher('retard', [
             'prets' => $prets,
         ], 'Prêts en retard');
     }
@@ -68,7 +68,7 @@ class PretController
 
     private function afficherFormulaire(array $saisie, array $erreurs = []): void
     {
-        vue('formulaire', [
+        afficher('formulaire', [
             'equipements' => Equipement::disponibles(),
             'saisie'      => $saisie,
             'erreurs'     => $erreurs,

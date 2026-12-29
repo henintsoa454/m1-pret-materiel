@@ -1,5 +1,5 @@
 <?php
-function vue(string $gabarit, array $donnees = [], string $titre = NOM_APPLICATION): void
+function afficher(string $gabarit, array $donnees = [], string $titre = NOM_APPLICATION): void
 {
     Flight::render($gabarit, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $titre, 'confirmation' => retirer_message()]);
@@ -8,7 +8,7 @@ function vue(string $gabarit, array $donnees = [], string $titre = NOM_APPLICATI
 function erreur(int $code, string $message): never
 {
     Flight::response()->status($code);
-    vue('erreur', ['code' => $code, 'message' => $message], "Erreur $code");
+    afficher('erreur', ['code' => $code, 'message' => $message], "Erreur $code");
     Flight::stop($code);
     exit;
 }
@@ -35,7 +35,7 @@ function url(string $chemin = '/'): string
 
 function chemin_courant(): string
 {
-    $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+    $chemin = parse_url(Flight::request()->url, PHP_URL_PATH) ?: '/';
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
 

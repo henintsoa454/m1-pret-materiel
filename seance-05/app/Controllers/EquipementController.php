@@ -12,7 +12,7 @@ class EquipementController
     {
         $recherche = trim((string) (Flight::request()->query->designation ?? ''));
 
-        vue('liste', [
+        afficher('liste', [
             'equipements' => Equipement::tous($recherche),
             'recherche'   => $recherche,
         ], 'Liste des équipements');
@@ -27,7 +27,7 @@ class EquipementController
             erreur(404, "Cet équipement n'existe pas.");
         }
 
-        vue('detail', [
+        afficher('detail', [
             'equipement' => $equipement,
             'prets'      => Pret::deEquipement($id),
         ], "Détails de l'équipement");

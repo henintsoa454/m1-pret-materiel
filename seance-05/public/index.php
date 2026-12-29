@@ -12,4 +12,8 @@ Flight::map('notFound', function (): void {
     erreur(404, 'Page introuvable.');
 });
 
+Flight::map('methodNotFound', function (): void {
+    erreur(405, 'Méthode non autorisée pour cette adresse.');
+});
+
 Flight::start();

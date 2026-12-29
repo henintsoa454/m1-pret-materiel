@@ -9,6 +9,6 @@ class AccueilController
     {
         $equipementsParEtat = Equipement::decompte();
 
-        vue('accueil', ['equipementsParEtat' => $equipementsParEtat], 'Tableau de bord');
+        afficher('accueil', ['equipementsParEtat' => $equipementsParEtat], 'Tableau de bord');
     }
 }
