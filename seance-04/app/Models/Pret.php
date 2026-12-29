@@ -106,6 +106,18 @@ class Pret
         }
     }
 
+    public static function enRetard(): array
+    {
+         $stmt = Database::connecter()->query(" SELECT prets.*, equipements.reference, equipements.designation
+                                                FROM prets
+                                                JOIN equipements ON equipements.id = prets.equipement_id
+                                                WHERE prets.date_retour_effective IS NULL
+                                                AND prets.date_retour_prevue < date('now')
+                                                ORDER BY prets.date_retour_prevue"
+                                            );
+        return $stmt->fetchAll();
+    }
+
     private static function datesDisponibles(string $date_sortie, string $date_retour): bool
     {
         $prets = Database::connecter()->query('SELECT date_sortie, date_retour_prevue FROM prets')->fetchAll();
