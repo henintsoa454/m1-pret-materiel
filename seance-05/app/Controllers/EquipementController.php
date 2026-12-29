@@ -42,11 +42,11 @@ class EquipementController
 
     public function detailAPI(string $id): void
     {
-        $id = (int)$id;
-        $equipement = Equipement::trouver($id);
+        $equipement = ctype_digit($id) ? Equipement::trouver((int) $id) : false;
 
         if (!$equipement) {
-            erreur(404, "Cet équipement n'existe pas.");
+            Flight::json(['erreur' => "Cet équipement n'existe pas."], 404);
+            return;
         }
 
         Flight::json($equipement);
