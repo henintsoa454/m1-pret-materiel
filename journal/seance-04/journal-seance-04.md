@@ -8,7 +8,7 @@
 | **Durée réelle** | 4h00 |
 | **Dépôt public** | https://github.com/henintsoa454/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | 28 Décembre 2026 |
+| **Dernier commit** | 29 Décembre 2026 |
 | **Système et version de PHP** | Windows, 8.6.1 |
 
 ---
